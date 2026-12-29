@@ -1,5 +1,11 @@
 # Upgrades
 
+## 0.4.0 — Logos
+
+The Prepare declaration and checker now use Logos Zero 55.0.0. Rust
+consumers of the declaration constant must use `LOGOS` in place of `ETHOS`.
+There is no Signal shape, archive, or greeting change from 0.3.0.
+
 ## 0.3.0 — Prepare on the shared Harness contract
 
 Prepare takes Harness Nexus Library 1.3.1 and its shared Signal, Datom Codec

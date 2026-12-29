@@ -1,8 +1,8 @@
 {
   description = "The contract by which whoever starts a Claude session asks the Claude Harness Nexus for its settings.";
   inputs.base.url = "github:LiGoldragon/build-base/a019d3d7daedec5f799fbd11ec85b432a36eb15a";
-  inputs.ethos.url = "github:LiGoldragon/ethos-zero/75fa8a10689914efbead641e12c85e787e719a79";
-  outputs = { self, base, ethos }: base.lib.workspaceOutputs {
+  inputs.logos.url = "github:LiGoldragon/logos-zero/750804a0b434367d558c5fd5ab0a198effc6ccd2";
+  outputs = { self, base, logos }: base.lib.workspaceOutputs {
     cargoNix = ./Cargo.nix;
     extraChecks = { pkgs, toolchain, ... }: {
       fmt = pkgs.runCommand "signal-claude-prepare-fmt" { nativeBuildInputs = [ toolchain ]; } ''
@@ -10,10 +10,10 @@
         touch "$out"
       '';
       generated = pkgs.runCommand "signal-claude-prepare-generated" {
-        nativeBuildInputs = [ ethos.packages.${pkgs.stdenv.hostPlatform.system}.ethos-zero ];
+        nativeBuildInputs = [ logos.packages.${pkgs.stdenv.hostPlatform.system}.logos-zero ];
       } ''
         export XDG_CONFIG_HOME=${./checks/configuration}
-        ethos-zero "Generate.{ [ ${./ethos}/signal.ethos ] $PWD/generated }"
+        logos-zero "Generate.{ [ ${./logos}/signal.logos ] $PWD/generated }"
         diff -u ${./src/generated/signal.rs} generated/signal.rs
         touch "$out"
       '';
