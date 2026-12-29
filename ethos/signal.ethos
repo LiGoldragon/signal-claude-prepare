@@ -1,5 +1,5 @@
 Signal
-[ harness:[ FilePath ] ]
+[ :harness:[ FilePath ] ]
 [ Prepare ]
 [ Prepared.Option<FilePath> ]
 []
